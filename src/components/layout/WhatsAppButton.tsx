@@ -7,7 +7,7 @@ export function WhatsAppButton() {
   return (
     <div className="fixed bottom-6 right-6 z-50">
       <Link
-        href="https://wa.me/1234567890" // TODO: Replace with the actual WhatsApp number
+        href="https://wa.me/918265835433"
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat with us on WhatsApp"
