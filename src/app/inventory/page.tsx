@@ -21,7 +21,7 @@ import {
   PhoneCall,
   Sparkles
 } from "lucide-react";
-import Image from "next/image";
+import DayNightImage from "@/components/shared/DayNightImage";
 import Link from "next/link";
 
 // ── Light Theme Dot grid (Subtle pattern) ───────────────────────────────────
@@ -423,13 +423,13 @@ export default function Inventory() {
                               
                               {/* Image Section */}
                               <div className={`relative overflow-hidden bg-gray-100 shrink-0 ${isExpanded ? 'h-64 md:h-auto md:w-1/2' : 'h-56 w-full'}`}>
-                                <Image 
-                                  src={media.imageUrl} 
-                                  alt={media.locationDetails} 
-                                  fill
-                                  className={`object-cover transition-transform duration-[1500ms] ease-out ${isExpanded ? '' : 'group-hover:scale-105'}`}
+                                <DayNightImage
+                                  dayUrl={media.imageUrl}
+                                  nightUrl={media.nightImageUrl}
+                                  alt={media.locationDetails}
+                                  className={`transition-transform duration-[1500ms] ease-out ${isExpanded ? '' : 'group-hover:scale-105'}`}
                                 />
-                                <div className="absolute inset-0 bg-gradient-to-t from-gray-900/50 to-transparent opacity-60" />
+                                <div className="absolute inset-0 bg-gradient-to-t from-gray-900/50 to-transparent opacity-60 pointer-events-none" />
                                 
                                 <div className="absolute top-4 left-4 flex flex-col gap-2">
                                   <span className="inline-block px-3 py-1.5 bg-white/95 backdrop-blur-md text-brand-navy rounded-sm text-[9px] font-black tracking-[0.2em] uppercase shadow-sm border border-gray-200">

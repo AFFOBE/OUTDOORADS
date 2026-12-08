@@ -41,6 +41,7 @@ export interface MediaInventory {
   size: string; // e.g., "40x20 ft"
   availability: "Available" | "Booked" | "Maintenance";
   imageUrl: string;
+  nightImageUrl?: string;
   description: string;
   lat?: number;
   lng?: number;

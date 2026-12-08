@@ -4,7 +4,7 @@ import React, { useState, useMemo, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { CITIES, MEDIA_INVENTORY } from "@/data";
 import { Search, ChevronDown, Check, LayoutGrid, MapPin, Maximize } from "lucide-react";
-import Image from "next/image";
+import DayNightImage from "@/components/shared/DayNightImage";
 
 // ── Light Theme Dot grid ──────────────────────────────────────────────────────
 function DotGrid() {
@@ -222,13 +222,13 @@ export default function CityShowcase() {
                       
                       {/* Image Container */}
                       <div className="relative h-56 w-full overflow-hidden bg-gray-100 rounded-t-sm">
-                        <Image 
-                          src={media.imageUrl} 
-                          alt={media.locationDetails} 
-                          fill
-                          className="object-cover group-hover:scale-105 transition-all duration-700 ease-out"
+                        <DayNightImage
+                          dayUrl={media.imageUrl}
+                          nightUrl={media.nightImageUrl}
+                          alt={media.locationDetails}
+                          className="group-hover:scale-105 transition-all duration-700 ease-out"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-gray-900/60 via-transparent to-transparent opacity-90 group-hover:opacity-100 transition-opacity duration-300" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-gray-900/60 via-transparent to-transparent opacity-90 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
                         
                         {/* Badge */}
                         <div className="absolute top-4 left-4 z-20">
