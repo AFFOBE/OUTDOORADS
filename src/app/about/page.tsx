@@ -168,11 +168,11 @@ const values = [
 
 // -- Timeline milestones --------------------------------------------------------
 const milestones = [
-  { year: "2010", icon: MapPin, title: "Founded in Lucknow", description: "Started with a vision to revolutionize OOH advertising in tier-2 cities." },
-  { year: "2014", icon: Globe, title: "Expanded to 3 Cities", description: "Grew our network to Kanpur and Allahabad, tripling our media assets." },
-  { year: "2018", icon: Award, title: "500+ Campaigns", description: "Crossed 500 successful campaigns and earned best OOH agency recognition." },
-  { year: "2022", icon: Eye, title: "Prime Locations", description: "Secured premium media assets across the most sought-after commercial hubs." },
-  { year: "2024", icon: Calendar, title: "1000+ Media Assets", description: "A milestone network covering 6+ cities with 1000+ premium media assets." },
+  { year: "2016", icon: MapPin, title: "Founded in Agra", description: "Started in Agra with a clear goal: put local brands in front of the city through high-visibility outdoor advertising." },
+  { year: "2018", icon: Globe, title: "Expanded to 3 Cities", description: "Extended our network to Bhopal, Delhi and Bareilly." },
+  { year: "2020", icon: Award, title: "500+ Campaigns", description: "Executed more than 500 campaigns successfully." },
+  { year: "2022", icon: Eye, title: "Prime Locations", description: "Secured premium media assets across commercial hubs, placing brands on busy roads, major crossings and market areas." },
+  { year: "2024", icon: Calendar, title: "1000+ Media Assets", description: "Milestone achieved: 1000+ premium media assets covering 5+ cities." },
 ];
 
 // -----------------------------------------------------------------------------
