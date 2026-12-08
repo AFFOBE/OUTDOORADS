@@ -1,9 +1,8 @@
 "use client";
 
 import { useState, useRef, useEffect, useMemo } from "react";
-import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { Search, ChevronDown, Check, ArrowRight } from "lucide-react";
-import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { CITIES, MEDIA_INVENTORY } from "@/data";
 import { MediaType } from "@/types";
@@ -41,11 +40,11 @@ function HeroDropdown({
     <div className="relative group flex-1 min-w-0" ref={dropdownRef}>
       <div
         onClick={() => setIsOpen(!isOpen)}
-        className="flex flex-col px-4 md:px-6 py-4 rounded-none bg-transparent hover:bg-gray-50 transition-colors duration-200 cursor-pointer w-full border-r border-transparent hover:border-gray-200"
+        className="flex flex-col px-4 md:px-6 py-4 lg:px-4 lg:py-2 rounded-none bg-transparent hover:bg-gray-50 transition-colors duration-200 cursor-pointer w-full border-r border-transparent hover:border-gray-200"
       >
         <span className="text-[10px] font-black tracking-[0.2em] uppercase text-gray-400 mb-1 text-left">{label}</span>
         <div className="flex items-center justify-between gap-2">
-          <span className={`text-base md:text-lg font-black font-heading truncate ${value ? 'text-[#030811]' : 'text-gray-900'}`}>
+          <span className={`text-base md:text-lg lg:text-sm font-black font-heading truncate ${value ? 'text-[#030811]' : 'text-gray-900'}`}>
             {selectedOption.name}
           </span>
           <ChevronDown className={`w-4 h-4 shrink-0 transition-transform duration-200 ${isOpen ? "rotate-180 text-brand-orange" : "text-gray-400"}`} />
@@ -59,7 +58,7 @@ function HeroDropdown({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 4 }}
             transition={{ duration: 0.15 }}
-            className="absolute top-full left-0 mt-2 w-full min-w-[240px] bg-white shadow-2xl overflow-hidden z-50 py-2 rounded-sm border border-gray-100"
+            className="absolute top-full lg:top-auto lg:bottom-full left-0 mt-2 lg:mt-0 lg:mb-2 w-full min-w-[240px] bg-white shadow-2xl overflow-hidden z-50 py-2 rounded-sm border border-gray-100"
           >
             <div className="max-h-60 overflow-y-auto no-scrollbar flex flex-col p-1 gap-1">
               <div
@@ -93,9 +92,17 @@ export function Hero() {
   const [selectedMediaType, setSelectedMediaType] = useState<MediaType | null>(null);
   const [selectedLocation, setSelectedLocation] = useState<string | null>(null);
 
-  const { scrollY } = useScroll();
-  const imgY = useTransform(scrollY, [0, 1000], ["0%", "15%"]);
-  const textY = useTransform(scrollY, [0, 1000], [0, -80]);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  // Smaller file on phones and tablets. The poster shows until the video can play.
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    const isSmall = window.matchMedia("(max-width: 1023px)").matches;
+    video.muted = true;
+    video.src = isSmall ? "/HeroVideo/hero-720.mp4" : "/HeroVideo/hero-1080.mp4";
+    video.play().catch(() => {});
+  }, []);
 
   const availableMediaTypes = useMemo(() => {
     if (!selectedCityId) return [];
@@ -120,87 +127,45 @@ export function Hero() {
 
   return (
     <>
-      <section className="relative w-full h-[100vh] min-h-[700px] flex flex-col justify-center z-20 bg-[#030811] overflow-hidden">
-        
-        {/* Cinematic Parallax Background Image */}
-        <motion.div style={{ y: imgY }} className="absolute -top-[15%] -bottom-[15%] left-0 right-0 z-0">
-          <Image
-            src="/images/service_classic_billboard.jpg"
-            alt="City Billboards"
-            fill
-            className="object-cover object-[75%_center]"
-            priority
+      <section className="relative w-full flex flex-col z-[35] bg-[#030811] lg:h-[calc(100svh-81px)] lg:min-h-[540px]">
+
+        {/* Video stage: its own block on small screens, full background on desktop */}
+        <div className="relative w-full aspect-[4/3] sm:aspect-video overflow-hidden lg:absolute lg:inset-0 lg:aspect-auto">
+          <video
+            ref={videoRef}
+            className="absolute inset-0 w-full h-full object-cover object-left-top lg:object-[0%_8%]"
+            poster="/HeroVideo/hero-poster.jpg"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            aria-hidden="true"
           />
-        </motion.div>
+          {/* Soft fade so the search bar stays readable */}
+          <div className="absolute inset-x-0 bottom-0 h-1/4 lg:h-1/5 bg-gradient-to-t from-[#030811] to-transparent pointer-events-none" />
+        </div>
 
-        {/* Premium Dark Gradients */}
-        {/* Left side deep fade for typography */}
-        <div className="absolute inset-0 z-[1] bg-gradient-to-r from-[#030811] via-[#030811]/90 md:via-[#030811]/75 to-transparent w-full md:w-[90%]" />
-        {/* Bottom vertical gradient to ground the section */}
-        <div className="absolute inset-0 z-[1] bg-gradient-to-t from-[#030811] via-[#030811]/20 to-transparent opacity-90" />
-        
-        {/* Extremely subtle ambient glow behind text to ensure contrast */}
-        <div className="absolute top-1/4 -left-[10%] w-[500px] h-[500px] rounded-full bg-[#030811] blur-[150px] z-[2] pointer-events-none opacity-80" />
+        {/* Tagline: below the video on small screens, in the open sky on desktop */}
+        <motion.h1
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
+          className="relative z-10 px-6 pt-8 text-center font-black font-heading uppercase tracking-tight text-white text-[clamp(1.6rem,8vw,3.5rem)] leading-[1.05] lg:absolute lg:left-[51%] lg:right-[3%] lg:top-[4vw] lg:px-0 lg:pt-0 lg:text-[clamp(2.25rem,3.4vw,5.5rem)] lg:drop-shadow-[0_4px_18px_rgba(3,8,17,0.65)]"
+        >
+          <span className="block whitespace-nowrap">Own the Streets.</span>
+          <span className="block whitespace-nowrap text-brand-orange">Own the Spotlight</span>
+        </motion.h1>
 
-        <div className="max-w-[1600px] mx-auto w-full px-6 lg:px-12 xl:px-16 flex flex-col relative z-10 h-full justify-center">
-          
-          <div className="w-full lg:w-[70%] xl:w-[60%] flex flex-col pt-10 md:pt-0">
-            
-            {/* Minimalist Accent */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, ease: "easeOut" }}
-              className="flex items-center gap-4 mb-8"
-            >
-              <div className="w-8 h-px bg-brand-orange" />
-              <span className="text-[10px] font-black tracking-[0.3em] uppercase text-brand-orange">
-                Premium Outdoor Media
-              </span>
-            </motion.div>
-
-            {/* Ultra-Clean Typography */}
-            <motion.div style={{ y: textY }} className="flex flex-col">
-              <div className="overflow-hidden mb-[-10px] md:mb-[-15px]">
-                <motion.h1
-                  initial={{ y: "100%", opacity: 0 }}
-                  animate={{ y: "0%", opacity: 1 }}
-                  transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
-                  className="text-[3.5rem] sm:text-[5.5rem] lg:text-[7rem] xl:text-[8.5rem] font-black font-heading tracking-tight text-white leading-[0.9] uppercase"
-                >
-                  OWN THE
-                </motion.h1>
-              </div>
-              
-              <div className="overflow-hidden mb-8">
-                <motion.h1
-                  initial={{ y: "100%", opacity: 0 }}
-                  animate={{ y: "0%", opacity: 1 }}
-                  transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
-                  className="text-[3.5rem] sm:text-[5.5rem] lg:text-[7rem] xl:text-[8.5rem] font-black font-heading tracking-tight leading-[0.9] uppercase text-white"
-                >
-                  SKYLINE.
-                </motion.h1>
-              </div>
-
-              <motion.p
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                className="text-lg md:text-xl xl:text-2xl text-white/70 font-medium leading-relaxed max-w-2xl mb-14"
-              >
-                Launch high-impact campaigns across India with our elite network of prime outdoor inventory. Precision reach, absolute scale.
-              </motion.p>
-            </motion.div>
-
+        <div className="relative z-20 w-full px-6 pt-8 pb-12 lg:mt-auto lg:pt-0 lg:pb-4">
             {/* High-Contrast Pristine White Search Bar */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.45 }}
-              className="w-full max-w-[900px] relative z-40"
+              className="w-full max-w-[900px] lg:max-w-[660px] mx-auto relative z-40"
             >
-              <div className="flex flex-col sm:flex-row items-stretch bg-white rounded-sm p-2 gap-2 relative shadow-2xl">
+              <div className="flex flex-col sm:flex-row items-stretch bg-white rounded-sm p-2 lg:p-1.5 gap-2 relative shadow-2xl">
                 
                 <div className="flex flex-col md:flex-row items-stretch w-full flex-1 gap-2 md:gap-0 bg-white rounded-sm">
                   <HeroDropdown
@@ -210,7 +175,7 @@ export function Hero() {
                     label="Location"
                     defaultLabel="Any City"
                   />
-                  <div className="hidden md:block w-px bg-gray-200 my-4" />
+                  <div className="hidden md:block w-px bg-gray-200 my-4 lg:my-2.5" />
                   <div className="block md:hidden h-px bg-gray-200 mx-4" />
                   <HeroDropdown
                     value={selectedMediaType}
@@ -219,7 +184,7 @@ export function Hero() {
                     label="Format"
                     defaultLabel="All Types"
                   />
-                  <div className="hidden md:block w-px bg-gray-200 my-4" />
+                  <div className="hidden md:block w-px bg-gray-200 my-4 lg:my-2.5" />
                   <div className="block md:hidden h-px bg-gray-200 mx-4" />
                   <HeroDropdown
                     value={selectedLocation}
@@ -232,7 +197,7 @@ export function Hero() {
                 
                 <div
                   onClick={handleSearch}
-                  className="flex w-full sm:w-28 md:w-36 h-16 md:h-auto items-center justify-center bg-[#030811] hover:bg-brand-orange text-white transition-all duration-300 cursor-pointer rounded-sm shrink-0 group"
+                  className="flex w-full sm:w-28 md:w-36 lg:w-28 h-16 md:h-auto items-center justify-center bg-[#030811] hover:bg-brand-orange text-white transition-all duration-300 cursor-pointer rounded-sm shrink-0 group"
                 >
                   <span className="font-black tracking-widest uppercase text-[11px] mr-3 group-hover:-translate-x-1 transition-transform">Explore</span>
                   <ArrowRight className="w-5 h-5 md:w-4 md:h-4 group-hover:translate-x-1 transition-transform" />
@@ -240,8 +205,8 @@ export function Hero() {
               </div>
 
               {/* Refined Quick Links */}
-              <div className="flex flex-wrap items-center gap-4 mt-8">
-                <span className="text-[10px] font-black text-white/40 uppercase tracking-[0.2em]">Trending</span>
+              <div className="flex flex-wrap items-center justify-center gap-4 mt-5 lg:mt-3">
+                <span className="text-[10px] font-black text-white/70 uppercase tracking-[0.2em]">Trending</span>
                 {["Lucknow", "Agra", "Transit"].map((tag) => (
                   <button
                     key={tag}
@@ -253,7 +218,6 @@ export function Hero() {
                 ))}
               </div>
             </motion.div>
-          </div>
         </div>
       </section>
 

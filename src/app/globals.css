@@ -37,6 +37,10 @@
 }
 
 @layer base {
+  html,
+  body {
+    overflow-x: clip;
+  }
   body {
     @apply bg-brand-light text-foreground antialiased selection:bg-brand-orange selection:text-white;
     font-feature-settings: "rlig" 1, "calt" 1;
