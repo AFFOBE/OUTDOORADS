@@ -57,7 +57,7 @@ function FilterDropdown({
         onClick={() => setIsOpen(!isOpen)}
         className="flex flex-col px-1.5 sm:px-3 md:px-6 py-1.5 md:py-2.5 rounded-sm bg-transparent hover:bg-gray-50 transition-colors duration-200 cursor-pointer w-full"
       >
-        <span className="text-[9px] md:text-[11px] font-bold tracking-widest uppercase text-gray-400 mb-0.5 text-left">{label}</span>
+        <span className="text-[9px] md:text-[11px] font-bold tracking-wide sm:tracking-widest uppercase text-gray-400 mb-0.5 text-left truncate">{label}</span>
         <div className="flex items-center justify-between gap-0.5 sm:gap-1">
           <span className={`text-[12px] md:text-[15px] font-bold truncate ${value ? 'text-gray-900' : 'text-gray-500'}`}>
             {selectedOption.name}
@@ -161,7 +161,7 @@ export default function CityShowcase() {
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
             className="flex flex-row items-center justify-between p-2 bg-white border border-gray-200 shadow-xl rounded-sm"
           >
-            <div className="flex flex-row items-center w-full flex-1 px-2">
+            <div className="flex flex-row items-center w-full flex-1 min-w-0 px-0 sm:px-2">
               <FilterDropdown 
                 value={selectedCityId}
                 options={CITIES}
@@ -169,7 +169,7 @@ export default function CityShowcase() {
                 label="Location"
                 defaultLabel="Any City"
               />
-              <div className="w-[1px] h-12 bg-gray-200 mx-2 shrink-0" />
+              <div className="w-[1px] h-10 sm:h-12 bg-gray-200 mx-0.5 sm:mx-2 shrink-0" />
               <FilterDropdown 
                 value={selectedMediaType}
                 options={availableMediaTypes.map(t => ({ id: t, name: t }))}
@@ -177,7 +177,7 @@ export default function CityShowcase() {
                 label="Media Type"
                 defaultLabel="All Types"
               />
-              <div className="w-[1px] h-12 bg-gray-200 mx-2 shrink-0" />
+              <div className="w-[1px] h-10 sm:h-12 bg-gray-200 mx-0.5 sm:mx-2 shrink-0" />
               <FilterDropdown 
                 value={selectedLocation}
                 options={availableLocations.map(l => ({ id: l, name: l }))}
@@ -186,8 +186,8 @@ export default function CityShowcase() {
                 defaultLabel="All Areas"
               />
             </div>
-            <div className="ml-4 flex w-16 h-16 items-center justify-center bg-brand-orange hover:bg-[#e65100] text-white transition-colors duration-200 cursor-pointer shadow-lg shrink-0 rounded-sm">
-              <Search className="w-6 h-6" />
+            <div className="ml-1.5 sm:ml-4 flex w-10 h-10 sm:w-16 sm:h-16 items-center justify-center bg-brand-orange hover:bg-[#e65100] text-white transition-colors duration-200 cursor-pointer shadow-lg shrink-0 rounded-sm">
+              <Search className="w-5 h-5 sm:w-6 sm:h-6" />
             </div>
           </motion.div>
         </div>

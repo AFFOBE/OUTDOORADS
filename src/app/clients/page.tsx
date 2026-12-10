@@ -1,8 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { CLIENTS, STATS } from "@/data";
-import Image from "next/image";
+import { STATS } from "@/data";
+import { ClientMarquee } from "@/components/shared/ClientMarquee";
 import { Network } from "lucide-react";
 
 // ── Light Theme Dot grid ──────────────────────────────────────────────────────
@@ -48,7 +48,7 @@ export default function Clients() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-4xl md:text-5xl lg:text-7xl font-black font-heading tracking-tight text-brand-navy mb-6 max-w-5xl whitespace-nowrap leading-[1.05]"
+            className="text-[clamp(1.5rem,7.6vw,2.25rem)] sm:text-4xl md:text-5xl lg:text-7xl font-black font-heading tracking-tight text-brand-navy mb-6 max-w-5xl whitespace-nowrap leading-[1.05]"
           >
             The Brands We <span className="text-brand-orange">Elevate</span>
           </motion.h2>
@@ -93,67 +93,9 @@ export default function Clients() {
       </section>
 
       {/* Brutalist Marquee Logo Wall */}
-      <section className="relative py-16 md:py-32 overflow-hidden bg-white border-t border-b border-gray-200">
+      <section className="relative py-16 md:py-32 overflow-hidden bg-gradient-to-b from-white via-gray-50 to-white border-t border-b border-gray-200">
         
-        <div className="relative flex flex-col gap-6 md:gap-8 group">
-          
-          {/* Hard Fading Edges */}
-          <div className="absolute inset-y-0 left-0 w-24 sm:w-48 bg-gradient-to-r from-white via-white/80 to-transparent z-10 pointer-events-none" />
-          <div className="absolute inset-y-0 right-0 w-24 sm:w-48 bg-gradient-to-l from-white via-white/80 to-transparent z-10 pointer-events-none" />
-          
-          {/* Row 1 - Left to Right */}
-          <div className="relative flex overflow-hidden">
-            <div className="animate-marquee-left whitespace-nowrap flex items-center shrink-0">
-              {[...CLIENTS, ...CLIENTS, ...CLIENTS, ...CLIENTS, ...CLIENTS].map((client, i) => (
-                <div 
-                  key={`r1-${client.id}-${i}`}
-                  className="mx-3 md:mx-4 flex items-center justify-center p-6 md:p-10 bg-gray-50 border border-gray-200 rounded-sm hover:border-brand-orange hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer group/logo"
-                >
-                  <div className="relative h-16 w-24 sm:h-20 sm:w-32 md:h-24 md:w-40 transition-transform duration-500 group-hover/logo:scale-110">
-                    <Image src={client.logoUrl} alt="Partner Logo" fill className="object-contain" style={{ filter: 'grayscale(100%) opacity(60%)', transition: 'all 0.3s ease' }} onMouseOver={e => e.currentTarget.style.filter = 'grayscale(0%) opacity(100%)'} onMouseOut={e => e.currentTarget.style.filter = 'grayscale(100%) opacity(60%)'} />
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Row 2 - Right to Left */}
-          <div className="relative flex overflow-hidden">
-            <div className="animate-marquee-right whitespace-nowrap flex items-center shrink-0" style={{ transform: 'translateX(-20%)' }}>
-              {[...CLIENTS, ...CLIENTS, ...CLIENTS, ...CLIENTS, ...CLIENTS].reverse().map((client, i) => (
-                <div 
-                  key={`r2-${client.id}-${i}`}
-                  className="mx-3 md:mx-4 flex items-center justify-center p-6 md:p-10 bg-gray-50 border border-gray-200 rounded-sm hover:border-brand-orange hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer group/logo"
-                >
-                  <div className="relative h-16 w-24 sm:h-20 sm:w-32 md:h-24 md:w-40 transition-transform duration-500 group-hover/logo:scale-110">
-                    <Image src={client.logoUrl} alt="Partner Logo" fill className="object-contain" style={{ filter: 'grayscale(100%) opacity(60%)', transition: 'all 0.3s ease' }} onMouseOver={e => e.currentTarget.style.filter = 'grayscale(0%) opacity(100%)'} onMouseOut={e => e.currentTarget.style.filter = 'grayscale(100%) opacity(60%)'} />
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        <style dangerouslySetInnerHTML={{__html: `
-          @keyframes marqueeLeft {
-            0% { transform: translateX(0%); }
-            100% { transform: translateX(-20%); }
-          }
-          @keyframes marqueeRight {
-            0% { transform: translateX(-20%); }
-            100% { transform: translateX(0%); }
-          }
-          .animate-marquee-left {
-            animation: marqueeLeft 40s linear infinite;
-          }
-          .animate-marquee-right {
-            animation: marqueeRight 40s linear infinite;
-          }
-          .group:hover .animate-marquee-left,
-          .group:hover .animate-marquee-right {
-            animation-play-state: paused;
-          }
-        `}} />
+        <ClientMarquee tone="white" />
       </section>
     </div>
   );
