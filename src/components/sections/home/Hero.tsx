@@ -37,14 +37,18 @@ export function Hero() {
           <div className="absolute inset-x-0 bottom-0 h-1/4 lg:h-1/5 bg-gradient-to-t from-[#030811] to-transparent pointer-events-none" />
         </div>
 
-        {/* Tagline: below the video on small screens, in the open sky on desktop */}
-        <div className="relative z-10 px-6 py-10 text-center flex flex-col lg:absolute lg:left-[51%] lg:right-[3%] lg:top-[4vw] lg:p-0">
+        {/* Tagline: below the video on small screens, in the open sky on desktop.
+            The box is a size container, so the text scales with its width (cqw) and fills it on any screen. */}
+        <div className="relative z-10 px-6 py-10 [container-type:inline-size] lg:absolute lg:left-[48.6%] lg:right-0 lg:top-[35%] lg:-translate-y-1/2 lg:p-0">
+          {/* Very light dark tint so the orange line stays readable over the city lights (desktop only) */}
+          <div aria-hidden className="hidden lg:block absolute -inset-x-[2%] -inset-y-[10%] -z-10 pointer-events-none bg-[radial-gradient(ellipse_at_center,rgba(3,8,17,0.34)_0%,rgba(3,8,17,0.2)_50%,rgba(3,8,17,0)_72%)]" />
+          <div className="flex flex-col items-center text-center gap-[2.2cqw]">
           <div className="overflow-hidden">
             <motion.h1
               initial={{ y: "100%", opacity: 0 }}
               animate={{ y: "0%", opacity: 1 }}
               transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
-              className="whitespace-nowrap font-black font-heading tracking-tight text-white leading-[0.9] uppercase text-[clamp(1.5rem,7.4vw,4.5rem)] lg:text-[clamp(2.5rem,4vw,6rem)] lg:drop-shadow-[0_4px_18px_rgba(3,8,17,0.65)]"
+              className="whitespace-nowrap font-black font-heading tracking-tight text-white leading-[0.95] uppercase text-[length:min(8.4cqw,7rem)] lg:[text-shadow:0_2px_8px_rgba(3,8,17,0.55)]"
             >
               Own the Streets.
             </motion.h1>
@@ -54,10 +58,11 @@ export function Hero() {
               initial={{ y: "100%", opacity: 0 }}
               animate={{ y: "0%", opacity: 1 }}
               transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
-              className="whitespace-nowrap font-black font-heading tracking-tight text-white leading-[0.9] uppercase text-[clamp(1.5rem,7.4vw,4.5rem)] lg:text-[clamp(2.5rem,4vw,6rem)] lg:drop-shadow-[0_4px_18px_rgba(3,8,17,0.65)]"
+              className="whitespace-nowrap font-black font-heading tracking-tight text-brand-orange leading-[0.95] uppercase text-[length:min(8.4cqw,7rem)] lg:[text-shadow:0_2px_8px_rgba(3,8,17,0.55)]"
             >
               Own the Spotlight
             </motion.h1>
+          </div>
           </div>
         </div>
       </section>
