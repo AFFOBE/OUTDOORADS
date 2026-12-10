@@ -59,7 +59,7 @@ export default function Clients() {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="text-lg md:text-xl text-gray-500 max-w-2xl mx-auto mb-16 font-medium leading-relaxed"
           >
-            Join hundreds of industry leaders who trust ApexOOH for their nationwide premium outdoor campaigns.
+            Join hundreds of industry leaders who trust AdExpo for their nationwide premium outdoor campaigns.
           </motion.p>
 
           {/* Brutalist Centered Metrics Pill */}
